@@ -1,0 +1,118 @@
+/*
+ * 전공이음 디자인 토큰
+ * - 색: Apple 시스템 색 구조(배경 3단, 레이블 2단, 구분선)를 따르고, 본문 대비는 모두 4.5:1 이상.
+ * - 강조색은 하나(이음 녹색). 누를 수 있는 것과 '이어짐'에만 쓴다.
+ * - 글자 크기는 rem 이라 브라우저·시스템 글자 크기 설정을 따라 커진다. (1rem = 16px 기준)
+ */
+:root {
+  color-scheme: light dark;
+
+  /* 배경 — grouped 스타일 */
+  --bg: #F2F2F7;               /* systemGroupedBackground */
+  --bg-raised: #FFFFFF;         /* secondarySystemGroupedBackground */
+  --bg-inset: #F2F2F7;
+  --fill: rgba(120, 120, 128, 0.12);
+  --fill-strong: rgba(120, 120, 128, 0.2);
+
+  /* 레이블 */
+  --label: #000000;
+  --label-2: #6C6C70;           /* 5.2:1 on white, 4.7:1 on #F2F2F7 */
+  --separator: rgba(60, 60, 67, 0.22);
+  --separator-strong: rgba(60, 60, 67, 0.36);
+
+  /* 강조 — 이음 녹색 */
+  --accent: #3D6B35;            /* 6.3:1 on white */
+  --accent-on: #FFFFFF;         /* 강조 배경 위 글자 */
+  --accent-soft: #E9F1E4;
+  --accent-soft-label: #2F5728; /* 7.2:1 on soft */
+
+  /* 상태 — 항상 글자와 함께 쓴다 (색만으로 뜻을 전하지 않음) */
+  --red: #D70015;
+  --tag-new-bg: #E6F4F7;   --tag-new: #0E7090;     /* 신설 */
+  --tag-gone-bg: #FDECEF;  --tag-gone: #C01048;    /* 폐지 */
+  --tag-change-bg: #FFF4E5; --tag-change: #B54708; /* 변경 */
+  --tag-date-bg: #EEEDFB;  --tag-date: #4F46B8;    /* 일정 */
+
+  /* 떠 있는 기능 층(탭 바, 내비게이션 바)에만 쓰는 재질 */
+  --material: rgba(249, 249, 251, 0.72);
+  --material-solid: #F9F9FB;
+  --material-border: rgba(0, 0, 0, 0.08);
+  --shadow-float: 0 8px 28px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+  --scrim: rgba(0, 0, 0, 0.32);
+
+  /* 타이포 — iOS 기본 크기 체계 */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+  --t-large: 2.125rem;    /* 34 Large Title */
+  --t-title1: 1.75rem;    /* 28 */
+  --t-title2: 1.375rem;   /* 22 */
+  --t-title3: 1.25rem;    /* 20 */
+  --t-body: 1.0625rem;    /* 17 Body / Headline */
+  --t-callout: 1rem;      /* 16 */
+  --t-sub: 0.9375rem;     /* 15 Subheadline */
+  --t-foot: 0.8125rem;    /* 13 Footnote */
+  --t-cap: 0.75rem;       /* 12 Caption */
+  --t-cap2: 0.6875rem;    /* 11 최소 */
+
+  /* 간격·모서리 */
+  --gutter: 20px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --tap: 44px;            /* 최소 터치 영역 */
+
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --bg-raised: #1C1C1E;
+    --bg-inset: #2C2C2E;
+    --fill: rgba(120, 120, 128, 0.24);
+    --fill-strong: rgba(120, 120, 128, 0.36);
+
+    --label: #F5F5F7;           /* 순백 대신 살짝 낮춘 흰색 */
+    --label-2: #AEAEB2;         /* 7.7:1 on #1C1C1E */
+    --separator: rgba(84, 84, 88, 0.6);
+    --separator-strong: rgba(120, 120, 128, 0.7);
+
+    --accent: #8FC46A;          /* 8.3:1 on #1C1C1E */
+    --accent-on: #0B1A07;
+    --accent-soft: #22301C;
+    --accent-soft-label: #A6D884;
+
+    --red: #FF6961;
+    --tag-new-bg: #10303A;   --tag-new: #6CD4F0;
+    --tag-gone-bg: #3D1A22;  --tag-gone: #FF8A9F;
+    --tag-change-bg: #3A2A17; --tag-change: #FFB86B;
+    --tag-date-bg: #24224A;  --tag-date: #AFA8FF;
+
+    --material: rgba(30, 30, 32, 0.72);
+    --material-solid: #1E1E20;
+    --material-border: rgba(255, 255, 255, 0.1);
+    --shadow-float: 0 8px 28px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+    --scrim: rgba(0, 0, 0, 0.56);
+  }
+}
+
+/* 대비 높이기 */
+@media (prefers-contrast: more) {
+  :root {
+    --label-2: #3A3A3C;
+    --separator: rgba(60, 60, 67, 0.5);
+    --accent: #2B4F25;
+    --material: var(--material-solid);
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --label-2: #D1D1D6;
+    --accent: #B4E08F;
+  }
+}
+
+/* 투명도 줄이기 — 재질을 불투명하게 */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --material: var(--material-solid); }
+}
