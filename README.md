@@ -1,9 +1,21 @@
 # 전공이음 (sol-guide)
 
 군 휴학생이 복무 중에도 복학 학기의 전공 흐름(복습할 선수과목, 바뀐 교육과정)과 물어볼 사람에게 이어져 있게 하는 서비스의 프로토타입입니다.
-디자인씽킹 5조 서비스 기획서 6장(화면 3개)을 Vue 3 단일 프론트엔드로 구현했습니다.
+디자인씽킹 5조 서비스 기획서와 통합 명세서를 Vue 3 단일 프론트엔드로 구현했습니다.
 
 > 입대부터 복학 첫날까지, 끊기지 않는 전공 흐름과 학과 연결고리
+
+**바로 써 보기: [https://jongwoo0101.github.io/major-connection/](https://jongwoo0101.github.io/major-connection/)**
+
+휴대폰으로 열면 앱처럼, 컴퓨터로 열면 사이드바가 있는 넓은 화면으로 보여요. 시연용 웹메일 인증번호는 `246810`이에요.
+
+## 배포
+
+`main`에 푸시하면 GitHub Actions(`.github/workflows/deploy.yml`)가 테스트 → 빌드 → GitHub Pages 배포를 자동으로 해요.
+빌드 결과물(`dist/`)은 저장소에 올리지 않아요.
+
+- 주소: https://jongwoo0101.github.io/major-connection/
+- 상대 경로(`base: './'`)와 해시 라우터(`#/home`)를 써서 하위 경로에서도, 새로고침해도 잘 열려요.
 
 ## 실행
 
